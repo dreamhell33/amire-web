@@ -13,7 +13,7 @@ ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
 .hero p{color:#f2fbfb;margin:4px 0 0;max-width:78%}
 .hero:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:24px;background:var(--bg);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 6 Q12 0 25 5 T50 5 T75 5 T100 4 V10 H0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 6 Q12 0 25 5 T50 5 T75 5 T100 4 V10 H0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .hbtns{position:absolute;top:18px;right:12px;display:flex;gap:6px}
-.hbtns button{min-width:46px;min-height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.24);color:#fff;font-size:1.15rem;font-weight:700}
+.hbtns button{min-width:46px;min-height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.24);color:#fff;font-size:1.15rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
 .hbtns .sos{background:#c2416a;font-size:.8rem;letter-spacing:.03em}
 .back{display:flex;align-items:center;gap:8px;margin:0 -16px 12px;padding:14px 12px;background:linear-gradient(90deg,#0b5f75,#1f96a0);color:#fff}
 .back button{background:none;border:0;color:#fff;font-size:1.4rem;padding:4px 10px;min-height:44px}
@@ -85,6 +85,9 @@ nav button.on{color:var(--deep);font-weight:700}nav button.on span{filter:none;o
 #modal{position:fixed;inset:0;background:rgba(8,40,52,.6);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 #modal[hidden],#toast[hidden]{display:none}
 .sheet{background:var(--card);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+/* Los modales son siempre una hoja blanca con texto oscuro, aunque el fondo sea oscuro (si no, el texto heredaría el color claro del tema y quedaría ilegible). Crítico en la pantalla de crisis. */
+.sheet{background:#fff !important;color:#14303a;--ink:#14303a;--muted:#3b5861;--deep:#0e6476;--btn:#0f7285;--line:rgba(14,48,58,.14);--soft:#eef4f5;--card:#fff;--glass:#fff;--gcard:#f1f6f7;--gbtn:#eef4f5;--gln:rgba(14,48,58,.14);--gprim:#0f7285}
+.sheet h2,.sheet h3{color:#0e6476}
 #toast{position:fixed;left:16px;right:16px;bottom:78px;background:#0b5f75;color:#fff;padding:12px 16px;border-radius:14px;text-align:center;z-index:20}
 .circle{width:190px;height:190px;border-radius:50%;margin:26px auto;background:radial-gradient(circle at 35% 30%,#ffe3da,#f7b7c8 30%,#1f96a0 78%,#0b5f75);transform:scale(.6);transition:transform 4s linear;box-shadow:0 0 50px rgba(31,150,160,.45)}
 .phase{text-align:center;font-size:1.4rem;font-weight:700}
@@ -241,7 +244,7 @@ span.chip{display:inline-flex;align-items:center;font-weight:700}span.chip small
 /* ===== Fondos seleccionables de la app ===== */
 body{background-color:var(--bg);background-image:var(--bgimg,none);background-size:cover;background-position:center;background-attachment:fixed;background-repeat:no-repeat}
 /* Base (fondos CLAROS): texto oscuro + cristal blanco traslúcido. Sin modo claro/oscuro del sistema: lo fija el fondo elegido. */
-html[data-fondo]{--ink:#14303a;--muted:#3b5861;--card:#fff;--line:rgba(255,255,255,.72);--soft:rgba(255,255,255,.42);--deep:#0e6476;--btn:#0f7285;--warn-bg:rgba(253,238,241,.9);--warn-ink:#8c2848;--sky:rgba(255,255,255,.5);--glass:rgba(255,255,255,.46);--gcard:rgba(255,255,255,.46);--gbtn:rgba(255,255,255,.62);--gln:rgba(255,255,255,.75);--gprim:rgba(15,114,133,.82)}
+html[data-fondo]{--ink:#14303a;--muted:#3b5861;--card:#fff;--line:rgba(255,255,255,.72);--soft:rgba(255,255,255,.42);--deep:#0e6476;--btn:#0f7285;--warn-bg:rgba(253,238,241,.9);--warn-ink:#8c2848;--sky:rgba(255,255,255,.5);--glass:rgba(255,255,255,.58);--gcard:rgba(255,255,255,.66);--gbtn:rgba(255,255,255,.72);--gln:rgba(255,255,255,.75);--gprim:rgba(15,114,133,.82)}
 /* degradados suaves */
 html[data-fondo="oceano"]{--bg:#fff7f1;--bgimg:radial-gradient(130% 90% at 50% 0,#fff8f2 0,#ffeee6 58%,#ffe3da 100%)}
 html[data-fondo="amanecer"]{--bg:#fff1ea;--bgimg:linear-gradient(180deg,#ffe8d4 0,#ffd6e4 55%,#f5cbec 100%)}
@@ -249,12 +252,12 @@ html[data-fondo="lavanda"]{--bg:#f1e9fb;--bgimg:linear-gradient(180deg,#eee1fb 0
 html[data-fondo="menta"]{--bg:#e8f6f1;--bgimg:linear-gradient(180deg,#e1f6ef 0,#c6ebe1 60%,#bbe7db 100%)}
 html[data-fondo="arena"]{--bg:#fbf3e3;--bgimg:linear-gradient(180deg,#fbecd2 0,#f1dcb6 100%)}
 /* fotos claras */
-html[data-fondo="cascada"]{--bg:#cfe6e6;--bgimg:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.18)),url('fondos/cascada.jpg')}
-html[data-fondo="playa"]{--bg:#cfe3ec;--bgimg:linear-gradient(rgba(255,255,255,.06),rgba(255,255,255,.16)),url('fondos/playa.jpg')}
+html[data-fondo="cascada"]{--bg:#e6f2ee;--bgimg:radial-gradient(100% 70% at 82% 4%,rgba(150,222,206,.55) 0,transparent 60%),radial-gradient(90% 60% at 8% 26%,rgba(188,224,236,.5) 0,transparent 55%),linear-gradient(170deg,#e7f3ef 0%,#eaf2ef 100%)}
+html[data-fondo="playa"]{--bg:#e9f4f1;--bgimg:radial-gradient(100% 72% at 14% 6%,rgba(123,206,214,.55) 0,transparent 60%),radial-gradient(92% 60% at 92% 18%,rgba(246,226,182,.5) 0,transparent 55%),linear-gradient(168deg,#e9f4f1 0%,#eff2e7 100%)}
 /* fotos OSCURAS: texto claro + cristal oscuro */
-html[data-fondo="estrellas"],html[data-fondo="otono"]{--ink:#f4fafb;--muted:#d8e8eb;--deep:#c6efe9;--btn:#1a94a8;--line:rgba(255,255,255,.26);--soft:rgba(255,255,255,.14);--warn-bg:rgba(90,22,42,.5);--warn-ink:#ffd4e0;--bg:#0b1722;--sky:rgba(11,23,34,.4);--glass:rgba(11,23,34,.4);--gcard:rgba(11,23,34,.4);--gbtn:rgba(11,23,34,.54);--gln:rgba(255,255,255,.26);--gprim:rgba(26,150,170,.64)}
-html[data-fondo="estrellas"]{--bgimg:linear-gradient(rgba(4,10,20,.20),rgba(4,10,22,.40)),url('fondos/estrellas.jpg')}
-html[data-fondo="otono"]{--bgimg:linear-gradient(rgba(6,10,16,.24),rgba(6,10,16,.46)),url('fondos/otono.jpg')}
+html[data-fondo="estrellas"],html[data-fondo="otono"]{--ink:#f4fafb;--muted:#d8e8eb;--deep:#c6efe9;--btn:#1a94a8;--line:rgba(255,255,255,.26);--soft:rgba(255,255,255,.14);--warn-bg:rgba(90,22,42,.5);--warn-ink:#ffd4e0;--bg:#0b1722;--sky:rgba(11,23,34,.52);--glass:rgba(11,23,34,.56);--gcard:rgba(11,23,34,.62);--gbtn:rgba(11,23,34,.66);--gln:rgba(255,255,255,.26);--gprim:rgba(26,150,170,.64)}
+html[data-fondo="estrellas"]{--bgimg:radial-gradient(92% 62% at 18% 12%,rgba(32,138,158,.5) 0,transparent 60%),radial-gradient(85% 55% at 88% 6%,rgba(78,56,120,.46) 0,transparent 55%),linear-gradient(170deg,#0c2232 0%,#081925 100%)}
+html[data-fondo="otono"]{--bgimg:radial-gradient(96% 60% at 80% 8%,rgba(206,116,74,.42) 0,transparent 58%),radial-gradient(86% 55% at 12% 16%,rgba(126,64,96,.42) 0,transparent 55%),linear-gradient(170deg,#2b2030 0%,#241a22 100%)}
 /* el fondo elegido llena TODA la pantalla (fijo detrás de todo); Océano conserva su escena original */
 html[data-fondo]:not([data-fondo="oceano"]) body:before{background:var(--bgimg) center/cover no-repeat !important}
 html.photobg body:after{display:none !important}
@@ -263,6 +266,7 @@ html[data-fondo]{text-shadow:0 1px 2px rgba(0,0,0,.13)}
 html[data-fondo] .card{background:var(--gcard) !important;backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);border:1px solid var(--gln);box-shadow:0 8px 26px rgba(0,0,0,.16)}
 html[data-fondo] .btn{background:var(--gbtn);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:var(--gln)}
 html[data-fondo] .btn.primary{background:var(--gprim);border-color:var(--gprim);color:#fff}
+html[data-fondo] .btn.danger{background:linear-gradient(135deg,#d24a76,#b5345d) !important;border:0 !important;color:#fff !important;box-shadow:0 8px 18px rgba(194,65,106,.34)}
 html[data-fondo] .btn.soft{background:var(--gcard);color:var(--ink)}
 html[data-fondo] textarea,html[data-fondo] input[type=text],html[data-fondo] input[type=tel],html[data-fondo] input[type=time],html[data-fondo] input[type=datetime-local],html[data-fondo] select{background:var(--gcard) !important;border-color:var(--gln);color:var(--ink)}
 html[data-fondo] .chip,html[data-fondo] .item,html[data-fondo] .tile,html[data-fondo] .face,html[data-fondo] .act i,html[data-fondo] .rb{background:var(--gcard);border-color:var(--gln)}
@@ -277,10 +281,12 @@ html[data-fondo] .back{background:linear-gradient(90deg,rgba(11,95,117,.5),rgba(
 .fondo .sw{height:48px;width:100%}
 .fondo b{font-size:.78rem;padding:6px 2px;font-weight:600}
 .fondo.on{border-color:var(--btn);box-shadow:0 0 0 3px rgba(15,114,133,.3)}
+/* La etiqueta va sobre el fondo blanco del botón; fija el color para que se lea también en temas oscuros. */
+.fondo{background:#fff}.fondo b{color:#17323a}
 .btn.on{box-shadow:0 0 0 2px var(--btn) inset;font-weight:700;color:var(--deep)}
 
 /* Modo guía (asistente) */
-.gdim{position:fixed;inset:0;z-index:9000;background:rgba(6,30,40,.55);-webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px);pointer-events:none;animation:gfade .2s ease}
+.gdim{position:fixed;inset:0;z-index:9000;background:rgba(6,30,40,.28);pointer-events:none;animation:gfade .2s ease}
 @keyframes gfade{from{opacity:0}to{opacity:1}}
 .gbar{position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top));z-index:9002;margin:0 auto;max-width:620px;background:var(--card);border:2px solid var(--btn);border-radius:18px;padding:13px 16px;box-shadow:0 12px 34px rgba(0,0,0,.45);color:var(--ink);max-height:52vh;overflow-y:auto}
 /* El recuadro se coloca arriba o abajo (lo decide app.js) para no tapar el módulo que muestra. */
@@ -288,8 +294,8 @@ html[data-fondo] .back{background:linear-gradient(90deg,rgba(11,95,117,.5),rgba(
 .gbar h3{margin:4px 0 4px;color:var(--deep);font-size:1.12rem}
 .gbar p{font-size:.96rem;margin:0 0 10px;line-height:1.4}
 .gstep{font-size:.72rem;font-weight:800;color:var(--btn);letter-spacing:.6px;text-transform:uppercase}
-.ghi{outline:3px solid var(--btn);outline-offset:3px;border-radius:14px;animation:ghipulse 1.3s ease-in-out infinite;position:relative;z-index:9001}
-@keyframes ghipulse{0%,100%{outline-color:rgba(255,255,255,.7)}50%{outline-color:var(--btn)}}
+.ghi{outline:4px solid var(--btn);outline-offset:3px;border-radius:14px;animation:ghipulse 1.3s ease-in-out infinite;position:relative;z-index:9001;box-shadow:0 0 26px 4px rgba(23,129,143,.9)}
+@keyframes ghipulse{0%,100%{outline-color:rgba(255,255,255,.85)}50%{outline-color:var(--btn)}}
 
 /* ----- Compatibilidad con WebView viejo (celulares sin actualizar) ----- */
 /* Si el WebView no soporta «gap» en flexbox, los elementos se pegarían/encimarían.

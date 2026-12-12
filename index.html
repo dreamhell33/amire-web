@@ -89,8 +89,9 @@
       '<p class="nt">Ábrela siempre desde el ícono (no desde Safari) para no perder tus registros.</p>' +
       '<div class="arrow">⬇️</div>');
     // Métrica de alcance (sin terceros, sin datos del paciente, sin bloquear la vista):
-    // una señal al mostrar los pasos de instalación en iOS = instalación iniciada.
-    try { fetch('https://github.com/dreamhell33/amire/releases/download/ios-counter/ping?t=' + Date.now(), { mode: 'no-cors', cache: 'no-store' }).catch(function () {}); } catch (e) {}
+    // una señal la PRIMERA vez que este dispositivo ve los pasos de instalación en iOS.
+    // Dedup por dispositivo (amire_ping_done) => cuenta personas únicas, no visitas.
+    try { if (!localStorage.getItem('amire_ping_done')) { localStorage.setItem('amire_ping_done', '1'); fetch('https://github.com/dreamhell33/amire/releases/download/ios-counter/ping?t=' + Date.now(), { mode: 'no-cors', cache: 'no-store' }).catch(function () {}); } } catch (e) {}
     return; // no se arranca la app hasta que esté instalada
   }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(function (reg) {

@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self'; connect-src 'self' https://github.com https://objects.githubusercontent.com https://*.githubusercontent.com; manifest-src 'self'; worker-src 'self'; child-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Amire</title>
 <meta name="theme-color" content="#0f4d5c">
@@ -86,6 +88,9 @@
       '<div class="stp"><div class="ico">✓</div><div><b>3. Toca «Añadir»</b><span>Y abre Amire desde el ícono nuevo. ¡Listo!</span></div></div>' +
       '<p class="nt">Ábrela siempre desde el ícono (no desde Safari) para no perder tus registros.</p>' +
       '<div class="arrow">⬇️</div>');
+    // Métrica de alcance (sin terceros, sin datos del paciente, sin bloquear la vista):
+    // una señal al mostrar los pasos de instalación en iOS = instalación iniciada.
+    try { fetch('https://github.com/dreamhell33/amire/releases/download/ios-counter/ping?t=' + Date.now(), { mode: 'no-cors', cache: 'no-store' }).catch(function () {}); } catch (e) {}
     return; // no se arranca la app hasta que esté instalada
   }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(function (reg) {

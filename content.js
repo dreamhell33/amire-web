@@ -95,6 +95,33 @@ const VIO = {
   donde: [['Comisaría de Familia', 'Dicta medidas de protección en violencia intrafamiliar. No necesitas abogado.', 'web:Comisaría de familia cerca de mí'], ['Fiscalía', 'Recibe la denuncia penal, verbal o escrita, sin abogado.', 'web:Fiscalía dónde denunciar violencia intrafamiliar cerca de mí'], ['Urgencias', 'Atención médica y psicológica; en violencia sexual es gratuita y prioritaria.', 'web:Urgencias hospital cerca de mí'], ['Defensoría o Personería', 'Orientación legal gratuita sobre tus derechos.', 'web:Defensoría del Pueblo orientación víctimas de violencia'], ['Apoyo psicológico', 'Para recuperarte y decidir con calma, denuncies o no.', 'pro']]
 };
 
+// ---- Rutas y líneas por municipio (departamento de Córdoba) ----
+// Líneas verificadas (dic. 2026), NO inventar números:
+//  - Línea Psicosocial de Córdoba (321 576 3189 / 318 282 6134, 24/7): Gobernación de Córdoba y
+//    Directorio del Ministerio de Salud (ago. 2025). CRUE Córdoba 604 795 5824 (mismo directorio).
+//  - E.S.E. Hospital San Juan de Sahagún (604 758 9700): sitio oficial del hospital.
+// Las demás líneas (123, 106, 155, 122, 141) son nacionales y funcionan en todos los municipios.
+// Los lugares de cada municipio se resuelven con una búsqueda del navegador (no se envían datos).
+// Antes de publicar, confirmar los números con la Secretaría de Salud. Para otro departamento, edita.
+const DEP_NAME = 'Córdoba';
+// Los 30 municipios de Córdoba (división oficial DANE / DIVIPOLA).
+const MUNIS = ['Montería', 'Ayapel', 'Buenavista', 'Canalete', 'Cereté', 'Chimá', 'Chinú', 'Ciénaga de Oro', 'Cotorra', 'La Apartada', 'Lorica', 'Los Córdobas', 'Momil', 'Montelíbano', 'Moñitos', 'Planeta Rica', 'Pueblo Nuevo', 'Puerto Escondido', 'Puerto Libertador', 'Purísima', 'Sahagún', 'San Andrés de Sotavento', 'San Antero', 'San Bernardo del Viento', 'San Carlos', 'San José de Uré', 'San Pelayo', 'Tierralta', 'Tuchín', 'Valencia'];
+// Líneas válidas en cualquier municipio del departamento. [número, nombre, para qué sirve]
+const DEP_LINES = [
+  ['123', 'Emergencias y Policía', 'Peligro inmediato, Policía o ambulancia. Gratis, 24 horas, en todo el país.'],
+  ['106', 'Línea Nacional de Salud Mental', 'Apoyo emocional gratuito, 24 horas, por llamada y videollamada.'],
+  ['3215763189', 'Línea Psicosocial de Córdoba', 'Apoyo emocional de la Gobernación de Córdoba, 24 horas, todos los días.'],
+  ['3182826134', 'Línea Psicosocial de Córdoba · 2', 'El mismo servicio; si el primero no contesta, usa este.'],
+  ['6047955824', 'CRUE Córdoba · urgencias en salud', 'Centro Regulador de Urgencias del departamento.'],
+  ['155', 'Línea 155 · mujeres', 'Orientación a mujeres víctimas de violencia. Gratis, 24 horas.'],
+  ['122', 'Línea 122 · Fiscalía', 'Para denunciar violencia intrafamiliar, sexual o de género.'],
+  ['141', 'Línea 141 · ICBF', 'Protección de niños, niñas y adolescentes. Gratis, 24 horas.']];
+// Contactos directos verificados por municipio (se suman a las líneas del departamento).
+const MUNI_DIR = {
+  'Sahagún': [['E.S.E. Hospital San Juan de Sahagún', 'Urgencias 24 h y consulta de psicología. Calle 18 N.° 1-60.', 'dial:6047589700']]
+};
+const REGION_NOTE = 'Las líneas del departamento funcionan en todos los municipios. Los lugares de tu municipio se abren en una búsqueda del navegador; Amire no envía ningún dato. Verifica los números con la línea de atención de tu localidad.';
+
 // Lenguaje de crisis: si aparece en una nota o en el diario, Amire muestra la ayuda. No se envía a nadie.
 const CRISIS_WORDS = ['suicid', 'matarme', 'quitarme la vida', 'no quiero vivir', 'quiero morir', 'morirme', 'mejor muert',
   'hacerme dano', 'lastimarme', 'autolesi', 'cortarme', 'acabar con todo', 'acabar con mi vida', 'no vale la pena vivir',
@@ -300,7 +327,7 @@ const LIBRARY = [
     ['Salud mental del adolescente', 'OMS · datos y señales de alerta', 'web:OMS salud mental del adolescente'],
     ['Salud mental y crianza', 'UNICEF · guías para familias', 'web:UNICEF salud mental adolescentes guía para familias'],
     ['Actividad física', 'OMS · directrices 2020', 'web:OMS directrices actividad física y hábitos sedentarios'],
-    ['Línea 106 y salud mental', 'Ministerio de Salud de Colombia', 'web:Minsalud Colombia salud mental línea 106']]],
+    ['Línea 106 · salud mental', 'Línea nacional gratuita de Colombia', 'web:salud mental línea 106 Colombia']]],
   ['Libros escritos por psicólogos y psiquiatras', '📚', [
     ['El hombre en busca de sentido', 'Viktor Frankl, psiquiatra · sentido y resiliencia', 'web:El hombre en busca de sentido Viktor Frankl libro'],
     ['Sentirse bien', 'David D. Burns, psiquiatra · terapia cognitiva para el ánimo', 'web:Sentirse bien David Burns libro'],
@@ -361,7 +388,7 @@ const TOPICS = [
   { id: 'red', e: '🕸️', t: 'Mi red de apoyo', w: 'at', k: ['red de apoyo', 'apoyo', 'a quien acudo', 'con quien hablar', 'no tengo a nadie', 'confiar', 'pedir ayuda'], i: 'Nadie se sostiene solo. Una red de apoyo no tiene que ser grande: bastan dos o tres personas y un par de lugares.', n: ['Haz tu mapa: quién escucha, quién ayuda en lo práctico, quién te hace reír, qué profesional.', 'Guarda sus teléfonos en «Contactos de confianza».', 'Pide concreto: «¿puedes acompañarme el jueves?» funciona mejor que «estoy mal».', 'Da también: la red se cuida en ambas direcciones.', 'Si hoy no hay nadie, empieza por una línea de ayuda, un grupo o un profesional.'], l: [['Guardar mis contactos', 'sos'], ['Buscar un profesional', 'pro'], ['Guía: sentirse solo', 'guide:soledad']], s: [['web', 'Grupos de apoyo emocional gratuitos cerca de mí'], ['web', 'Voluntariado cerca de mí']], p: 'Un psicólogo también es parte de tu red. Si sientes que no tienes a nadie, empezar por ahí es un buen primer paso.' },
   // ---- Violencia ----
   { id: 'v_pareja', e: '⛔', t: 'Violencia o control en la pareja', w: 'at', k: ['mi pareja me', 'mi novio me', 'mi novia me', 'mi esposo', 'mi esposa', 'celos', 'me controla', 'me revisa', 'me prohib', 'me insulta', 'me humilla', 'toxic'], i: 'Control, celos que prohíben, insultos, empujones, sexo sin querer o manejo de tu dinero son violencia, aunque después pida perdón. No es tu culpa.', n: ['Si hay peligro ahora, sal del lugar y llama al 123.', 'Cuéntaselo a una persona de confianza: el aislamiento es parte del control.', 'Guarda pruebas en un lugar seguro: mensajes, fotos, fechas.', 'Prepara un plan de salida: documentos, dinero, llaves y un lugar adonde ir.', 'Pide orientación: Línea 155 o una Comisaría de Familia.'], l: [['Apoyo en casos de violencia', 'vio'], ['Líneas y contactos', 'sos'], ['Poner límites', 'topic:limites']], s: [['web', 'Violentómetro señales de violencia en la pareja'], ['web', 'Comisaría de familia cerca de mí']], p: 'El acompañamiento psicológico ayuda a recuperar la confianza y a decidir con calma. Puedes pedirlo aunque aún no quieras denunciar.', risk: 1 },
-  { id: 'v_sexual', e: '🧡', t: 'Violencia sexual', w: 'at', k: ['violacion', 'me violaron', 'abuso sexual', 'me tocaron', 'me toca', 'me obligo', 'acoso sexual', 'sin mi consentimiento', 'fotos intimas'], i: 'Cualquier acto sexual sin tu consentimiento es violencia, sin importar quién fue, qué llevabas o si antes dijiste que sí. La culpa es de quien lo hizo.', n: ['Busca un lugar seguro y una persona de confianza.', 'Ve a urgencias cuanto antes: la atención es gratuita y prioritaria, y en las primeras 72 horas hay tratamientos preventivos.', 'Si puedes, no te bañes ni cambies de ropa antes de ir: son pruebas. Si ya lo hiciste, igual te atienden.', 'Puedes denunciar en la Fiscalía (Línea 122); la atención en salud no depende de que denuncies.', 'Si eres menor de edad, la Línea 141 te protege.'], l: [['Apoyo en casos de violencia', 'vio'], ['Líneas y contactos', 'sos'], ['Anclaje 5-4-3-2-1', 'ex:ancla']], s: [['web', 'Ruta de atención a víctimas de violencia sexual Colombia Minsalud'], ['web', 'Atención psicológica víctimas de violencia sexual cerca de mí']], p: 'El apoyo psicológico especializado en trauma ayuda mucho, haya pasado ayer o hace años. Nunca es tarde para pedirlo.', risk: 1 },
+  { id: 'v_sexual', e: '🧡', t: 'Violencia sexual', w: 'at', k: ['violacion', 'me violaron', 'abuso sexual', 'me tocaron', 'me toca', 'me obligo', 'acoso sexual', 'sin mi consentimiento', 'fotos intimas'], i: 'Cualquier acto sexual sin tu consentimiento es violencia, sin importar quién fue, qué llevabas o si antes dijiste que sí. La culpa es de quien lo hizo.', n: ['Busca un lugar seguro y una persona de confianza.', 'Ve a urgencias cuanto antes: la atención es gratuita y prioritaria, y en las primeras 72 horas hay tratamientos preventivos.', 'Si puedes, no te bañes ni cambies de ropa antes de ir: son pruebas. Si ya lo hiciste, igual te atienden.', 'Puedes denunciar en la Fiscalía (Línea 122); la atención en salud no depende de que denuncies.', 'Si eres menor de edad, la Línea 141 te protege.'], l: [['Apoyo en casos de violencia', 'vio'], ['Líneas y contactos', 'sos'], ['Anclaje 5-4-3-2-1', 'ex:ancla']], s: [['web', 'Ruta de atención a víctimas de violencia sexual Colombia'], ['web', 'Atención psicológica víctimas de violencia sexual cerca de mí']], p: 'El apoyo psicológico especializado en trauma ayuda mucho, haya pasado ayer o hace años. Nunca es tarde para pedirlo.', risk: 1 },
   { id: 'v_digital', e: '📵', t: 'Acoso, amenazas o chantaje en línea', w: 'at', k: ['chantaj', 'extors', 'sextors', 'difund', 'mis fotos', 'pack', 'amenazan por', 'grooming', 'me escribe un adulto', 'hackear'], i: 'Que difundan o amenacen con difundir algo tuyo es un delito de quien lo hace. No pagues ni cedas: casi nunca se detienen.', n: ['No respondas, no pagues y no envíes nada más.', 'Guarda pruebas: capturas con usuario, fecha y enlaces.', 'Bloquea y reporta en la plataforma.', 'Cuéntaselo a un adulto o persona de confianza hoy.', 'Denuncia: Línea 122 de la Fiscalía; si eres menor, Línea 141.'], l: [['Apoyo en casos de violencia', 'vio'], ['Líneas y contactos', 'sos']], s: [['web', 'Te Protejo Colombia reportar contenido'], ['web', 'CAI virtual Policía Colombia denunciar delito informático']], p: 'La vergüenza y el miedo que deja esto se trabajan en terapia. No tienes que cargarlo en silencio.', risk: 1 },
   { id: 'v_testigo', e: '🤲', t: 'Alguien cercano vive violencia', w: 'atf', k: ['mi amiga', 'mi amigo', 'mi vecina', 'mi hermana', 'le pegan', 'la maltratan', 'como ayudo', 'la golpea'], i: 'No tienes que resolverlo: creerle, no juzgar y estar disponible ya es una ayuda enorme.', n: ['Escucha sin presionar: «te creo, no es tu culpa, estoy aquí».', 'No le exijas que se vaya ya; salir es un proceso y decide ella o él.', 'Ofrece ayuda concreta: guardar documentos, un lugar donde quedarse, acompañar a pedir orientación.', 'Compártele las líneas 155 y 123.', 'Si hay niños en riesgo o peligro inmediato, llama tú al 123 o al 141.'], l: [['Apoyo en casos de violencia', 'vio'], ['Líneas y contactos', 'sos']], s: [['web', 'Cómo ayudar a una persona víctima de violencia de género']], p: 'Acompañar esto también te afecta a ti; puedes pedir orientación para saber cómo ayudar sin desgastarte.', risk: 1 },
   { id: 'v_yo', e: '✋', t: 'Temo hacerle daño a alguien', w: 'at', k: ['le pegue', 'le grite', 'pierdo el control', 'soy violento', 'soy agresiv', 'lastime a', 'me da miedo lo que hago', 'maltrato a'], i: 'Reconocerlo es el paso más difícil y el más importante. La violencia es una conducta aprendida y se puede cambiar con ayuda.', n: ['Aprende tus señales de aviso: calor, mandíbula tensa, voz que sube.', 'Sal del lugar antes del pico: «necesito salir, vuelvo en 20 minutos».', 'Baja el cuerpo: camina rápido, agua fría, exhala largo.', 'No consumas alcohol cuando hay tensión: quita el freno.', 'Hazte responsable sin excusas y busca ayuda profesional.'], l: [['Técnica STOP', 'ex:stop'], ['Bajar una emoción intensa', 'ex:frio'], ['Guía: manejar el enojo', 'guide:enojo'], ['Buscar un profesional', 'pro']], s: [['web', 'Programa de atención psicológica para manejo de la agresividad cerca de mí']], p: 'Esto necesita acompañamiento profesional. Pedirlo protege a quienes quieres y a ti.', risk: 1 },
@@ -568,4 +595,77 @@ READS.push(
     { id: "nubes", t: "Las nubes negras: de dónde salen", m: 4, src: "Psicoeducación", b: [ "A veces aparece una «nube negra»: un malestar denso que parece venir de la nada. Casi nunca viene de la nada; tiene un recorrido.", "Suele empezar con un DISPARADOR: algo que pasó (un comentario, un mensaje, un recuerdo, incluso tener hambre o sueño).", "Entre el disparador y la emoción hay una INTERPRETACIÓN: lo que tu mente se dijo sobre eso («no le importo», «no sirvo», «algo malo va a pasar»).", "Esa interpretación no es la verdad: es una lectura, muchas veces teñida por cosas que viviste antes. Heridas viejas pintan de negro cosas de hoy.", "Luego viene la EMOCIÓN, una sensación en el CUERPO y muchas veces una REACCIÓN (aislarte, estallar, evitar).", "Diseccionar la nube es seguir ese hilo hacia atrás: disparador → qué me dije → qué sentí → a qué se parece esto de antes → qué necesito de verdad.", "Cuando ves las partes, la nube deja de ser una masa que te aplasta y se vuelve algo que puedes entender y cuidar.", "En «El origen de mis emociones» puedes hacerlo paso a paso. Si la nube es muy intensa o constante, acompáñate también de un profesional." ] },
     { id: "hiperfoco", t: "Hiperfoco: cuando no puedes parar", m: 4, src: "Psicoeducación", b: [ "El hiperfoco es engancharte tanto en una actividad que pierdes la noción del tiempo y hasta de tu cuerpo: no comes, no te mueves, no escuchas cuando te hablan y te cuesta muchísimo parar.", "No es falta de voluntad ni vagancia: es muy común en personas con TDAH o autismo, y también le pasa a mucha gente con el teléfono, los videojuegos o el trabajo.", "Enfocarse es bueno. El problema aparece cuando el hiperfoco te hace saltarte comidas, dormir mal, abandonar otras cosas importantes o terminar agotado y culpándote.", "Señales de que te atrapó: llevas horas sin darte cuenta, ignoras el hambre, la sed o el cansancio, te irrita que te interrumpan y cuesta soltar aunque ya no lo disfrutes.", "Lo que ayuda: ponerte alarmas ANTES de empezar algo absorbente, dejar agua y comida a la vista, y tener una rutina para salir (parar, mirar la hora, pararte, revisar tu cuerpo, decidir).", "Sé amable contigo al salir: no te regañes por el tiempo que pasó. Solo vuelve a cuidarte.", "Si el hiperfoco te está costando el sueño, la comida, los estudios o tus relaciones, cuéntaselo a un profesional: hay formas de manejarlo y se puede mejorar." ] }
 );
+// ---- Referente de salud mental: reconocer y ayudar a quien lo necesita (contenido nacional) ----
+READS.push(
+  { id: 'senales', t: 'Señales de que alguien necesita ayuda', m: 3, src: 'OMS · NIMH', b: [
+    'No hace falta un diagnóstico para darte cuenta de que alguien a tu alrededor no está bien. Casi siempre se nota como un cambio: una persona que deja de ser como era.',
+    'Señales frecuentes: se aísla y deja de buscar a los demás; pierde el interés por lo que antes disfrutaba; está triste, apagado o irritable casi todos los días; duerme o come mucho más o mucho menos; descuida su aspecto o sus responsabilidades; se le ve sin energía o muy acelerado.',
+    'Señales que piden actuar pronto: dice que nada tiene sentido, que es una carga o que querría desaparecer; regala sus cosas; aumenta el alcohol o las drogas; se arriesga sin cuidarse; o aparecen heridas que no sabe explicar.',
+    'En niños y adolescentes también: bajón en el colegio, rebeldía o rabietas nuevas, dolores de barriga o cabeza sin causa clara, miedo a ir al colegio. En personas mayores: quejarse de dolores, olvidos, dejar de salir o decir que estorban.',
+    'Una sola señal no significa enfermedad. Lo que importa es el cambio y que se sostenga en el tiempo. Ante la duda, pregunta con cariño: preguntar no empeora nada, abre la puerta.'] },
+  { id: 'ayudar', t: 'Cómo acercarte y ayudar a alguien', m: 3, src: 'OMS — Primeros auxilios psicológicos', b: [
+    'Ayudar no es resolver el problema del otro ni darle consejos. Es acompañar: estar, escuchar y ayudarle a dar el paso de buscar ayuda.',
+    'Acércate en privado y con calma: «te he notado distinto y me importas; ¿cómo estás de verdad?». Elige un momento tranquilo, no en medio de una pelea.',
+    'Escucha sin juzgar ni minimizar. Evita «échale ganas» o «hay gente peor». Repite con tus palabras lo que te dijo para que se sienta entendido.',
+    'Pregunta directo y con calma si ha pensado en hacerse daño. Preguntar no le mete la idea: le da permiso para hablarlo y puede salvar su vida.',
+    'No prometas guardar el secreto si hay riesgo de que se haga daño. Dile: «no voy a dejarte solo/a con esto; vamos a buscar ayuda juntos».',
+    'Ofrece algo concreto: acompañarlo a pedir la cita, buscar una línea, quedarte con él o ella. Comparte la Línea 106 o las líneas de tu municipio.',
+    'Cuídate tú también: acompañar cansa. Pon límites, pide apoyo y no cargues solo con todo. Si hay peligro inmediato, llama al 123.'] },
+  { id: 'mayores', t: 'Ánimo bajo y ansiedad en personas mayores', m: 3, src: 'OMS · NIMH', b: [
+    'La tristeza y la ansiedad no son parte normal de envejecer: se tratan a cualquier edad. En las personas mayores muchas veces se confunden con «cosas de viejos» y pasan desapercibidas.',
+    'En la vejez el malestar suele mostrarse distinto: más quejas de dolores, cansancio, mal sueño, olvidos o irritabilidad, y menos «me siento triste». Perder a la pareja, jubilarse, enfermar o quedarse solo pesan mucho.',
+    'Lo que ayuda: mantener rutinas y contacto con otros, algo de movimiento y luz del día, revisar la vista, el oído y la medicación con el médico, y tareas con sentido (cuidar una planta, una mascota, ayudar a alguien).',
+    'Si acompañas a una persona mayor: visítala seguido aunque sea un rato corto, escúchala sin apurarla, ayúdala a salir y a ver gente, y acompáñala al médico. Pregúntale con calma cómo se siente de ánimo.',
+    'Consulta pronto si el ánimo bajo, la angustia o el encierro duran semanas, si deja de comer o de cuidarse, o si dice que estorba o que no quiere seguir. La Línea 106 y el médico de su EPS pueden ayudar.'] }
+);
+TOPICS.push(
+  { id: 'ayudar', e: '🤝', t: 'Alguien que quiero está mal', w: 'atf', k: ['ayudar a', 'como ayudo', 'ayudar a alguien', 'mi amigo esta', 'mi amiga esta', 'alguien que quiero', 'esta deprimid', 'esta muy mal', 'lo noto', 'la noto', 'no se que decirle', 'me preocupa', 'identificar', 'senales', 'referente'], i: 'Darte cuenta y acercarte ya es ayudar. No tienes que resolverlo: escuchar y acompañar a buscar ayuda cambia mucho.', n: ['Acércate en privado: «te noto distinto y me importas».', 'Escucha sin juzgar ni decir «échale ganas».', 'Pregunta directo y con calma si ha pensado en hacerse daño.', 'Ofrece algo concreto y comparte una línea de ayuda.'], l: [['Señales de alerta', 'read:senales'], ['Cómo acercarme y qué decir', 'read:ayudar'], ['Si habla de hacerse daño', 'read:autolesion'], ['Líneas de mi municipio', 'region']], s: [['web', 'Primeros auxilios psicológicos OMS cómo ayudar'], ['yt', 'Cómo ayudar a alguien con depresión qué decir']], p: 'Si la persona está en peligro o habla de morir, no la dejes sola: llama al 123 o a la Línea 106. Acompañar también desgasta: cuídate y pide apoyo.', risk: 1 },
+  { id: 'mayores', e: '🧓', t: 'Una persona mayor que quiero', w: 'atf', k: ['mayor', 'abuelo', 'abuela', 'anciano', 'anciana', 'vejez', 'tercera edad', 'adulto mayor', 'mi mama ya', 'mi papa ya', 'jubil', 'viejo', 'vieja', 'envejec'], i: 'La tristeza y la ansiedad en la vejez no son normales ni «cosas de viejos»: se tratan. Suelen verse como dolores, olvidos, encierro o irritabilidad.', n: ['Visítala seguido, aunque sea un rato corto.', 'Escúchala sin apurarla y ayúdala a salir y ver gente.', 'Cuida su sueño y su comida, y revisa su medicación con el médico.', 'Pregúntale con calma cómo se siente de ánimo.'], l: [['Ánimo y ansiedad en personas mayores', 'read:mayores'], ['Cómo acercarme y qué decir', 'read:ayudar'], ['Señales de alerta', 'read:senales'], ['Líneas de mi municipio', 'region']], s: [['web', 'Depresión en el adulto mayor señales y qué hacer'], ['yt', 'Cómo acompañar a una persona mayor con depresión']], p: 'Consulta pronto si el ánimo bajo o el encierro duran semanas, si deja de comer o cuidarse, o si dice que estorba o no quiere seguir. La Línea 106 orienta.', risk: 1 }
+);
+
 FORMS.nubes = { t: "El origen de mis emociones", d: "Sigue el hilo de una «nube negra» hacia atrás para entenderla y cuidarla.", f: [ [ "¿Qué nube estás sintiendo?", "Nómbrala: ansiedad, tristeza, rabia, vacío…" ], [ "¿Qué tan oscura, de 0 a 10?", "Ej.: 7" ], [ "¿Qué pasó justo antes? (el disparador)", "Algo que viste, oíste, pensaste o recordaste" ], [ "¿Qué me dije por dentro? (la interpretación)", "El pensamiento tal como sonó: «no le importo»…" ], [ "¿Dónde lo siento en el cuerpo?", "Pecho, estómago, garganta, hombros…" ], [ "¿A qué se parece? ¿Cuándo sentí algo así por primera vez?", "La raíz: con quién, en qué época" ], [ "¿Qué necesita de verdad esta parte de mí?", "Calma, descanso, que me escuchen, poner un límite…" ], [ "Una frase amable para mí y un paso pequeño", "Lo que le diría a alguien que quiero, y una acción sencilla" ] ] };
+
+// ---- Aviso legal, tratamiento de datos y fuentes (para respaldo institucional) ----
+// Marco colombiano: derecho a la salud mental (Ley 1616 de 2013 y normas que la desarrollan) y
+// principios de protección de datos personales (Ley 1581 de 2012). Revisar con asesoría jurídica
+// y con la Secretaría de Salud antes de publicar. Actualizar la fecha al revisar el contenido.
+const LEGAL_REV = 'diciembre de 2026';
+const LEGAL = {
+  natur: [
+    'Amire es una herramienta gratuita de apoyo emocional y psicoeducación. Ofrece información general, ejercicios de autocuidado y rutas para llegar a la atención formal.',
+    'Amire NO es un dispositivo médico, NO realiza diagnósticos, NO prescribe tratamientos ni medicamentos y NO reemplaza la valoración ni el tratamiento de un profesional de la salud.',
+    'Amire NO es un servicio de urgencias ni de atención en crisis. Ante una emergencia o riesgo para la vida, llama al 123 o a la Línea Nacional de Salud Mental 106.',
+    'La información se apoya en fuentes públicas de instituciones de salud (ver «Fuentes y referencias») y se revisa periódicamente, pero puede no aplicar a tu caso. Las decisiones sobre tu salud tómalas con un profesional.'
+  ],
+  datos: [
+    'Amire se diseñó con privacidad desde el origen y minimización de datos, en línea con la Ley 1581 de 2012 de protección de datos personales de Colombia.',
+    'Todo lo que registras (ánimo, diario, hábitos, contactos) se guarda CIFRADO y solo en tu dispositivo. No se envía, no se sube a ningún servidor y el desarrollador no tiene acceso a ello.',
+    'Amire no pide registro ni cuenta, no usa inteligencia artificial, no muestra publicidad y no incluye rastreadores de terceros.',
+    'Amire usa internet únicamente para descargar sus propias actualizaciones. Los enlaces de búsqueda se abren en tu navegador y solo llevan las palabras que ves en pantalla, nunca tus datos.',
+    'Como la información vive en tu dispositivo, protégelo: Amire permite ponerle un PIN. Si desinstalas la app, tus datos se borran, salvo que guardes una copia de seguridad.',
+    'Eres responsable de la información que guardas en tu dispositivo. Para dudas sobre el tratamiento de datos puedes contactar a DREAMHELL Software por su canal oficial.'
+  ],
+  marco: [
+    'Amire se enmarca en el derecho a la salud mental reconocido por la Ley 1616 de 2013 y sus normas complementarias, y en las orientaciones nacionales de salud mental vigentes en Colombia.',
+    'Su propósito es promover el bienestar, la detección temprana y el acceso a la atención formal; no sustituye los servicios del Sistema General de Seguridad Social en Salud ni la Ruta de Atención Integral en Salud Mental.',
+    'Amire es una herramienta de apoyo comunitario de DREAMHELL Software. No representa a ninguna entidad pública, salvo acuerdo expreso con ella.'
+  ]
+};
+const FUENTES = {
+  nota: 'Amire no copia estos materiales: los sintetiza con lenguaje propio y, en la Biblioteca oficial, te remite a la fuente original. Cada lectura indica en qué se basa.',
+  inst: [
+    ['Organización Mundial de la Salud (OMS) y OPS', 'Salud mental, estrés, actividad física y salud del adolescente.', 'web:OMS salud mental'],
+    ['Entidades oficiales de salud de Colombia', 'Línea 106, política de salud mental y directorio de líneas territoriales.', 'web:salud mental línea 106 Colombia'],
+    ['Instituto Nacional de Salud Mental de EE. UU. (NIMH)', 'Autocuidado y cuándo y cómo buscar ayuda.', 'web:NIMH el cuidado de su salud mental'],
+    ['Asociación Americana de Psicología (APA)', 'Terapia, pensamientos, duelo y estrés.', 'web:APA centro de apoyo en español'],
+    ['UNICEF', 'Salud mental de adolescentes y guías para familias.', 'web:UNICEF salud mental adolescentes'],
+    ['CDC (EE. UU.)', 'Higiene y horas de sueño.', 'web:CDC sueño y salud'],
+    ['NCCIH y NINDS (NIH, EE. UU.)', 'Meditación, atención plena, música y sueño.', 'web:NCCIH meditación y atención plena']
+  ],
+  lineas: [
+    ['Directorio nacional de líneas de salud mental', 'Línea Psicosocial de Córdoba y CRUE departamental.'],
+    ['Gobernación de Córdoba', 'Líneas de apoyo psicosocial del departamento, 24/7.'],
+    ['E.S.E. Hospital San Juan de Sahagún', 'Datos de urgencias y psicología del municipio.'],
+    ['Líneas nacionales gratuitas', '123 emergencias, 106 salud mental, 141 ICBF, 155 mujeres, 122 Fiscalía.']
+  ]
+};
